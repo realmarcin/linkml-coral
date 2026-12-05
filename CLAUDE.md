@@ -26,7 +26,7 @@ uv run <command>         # Run commands in the virtual environment
 just test                # Run all tests (schema, Python, examples)
 just gen-project         # Generate project files from schema
 just lint                # Lint the schema
-uv run ruff check        # Python linting
+uv run ruff check        # Python linting; ruff is not a project dependency (pre-commit runs it), so this needs ruff on PATH
 just site                # Generate project and documentation locally
 just testdoc             # Build docs and run test server (http://localhost:8000)
 just visualize           # Generate schema ER diagrams
@@ -66,8 +66,8 @@ just test           # Verify changes don't break anything
 **Generated files (do not edit):**
 - `src/linkml_coral/datamodel/` - Python dataclasses and Pydantic models
 - `project/` - Other generated formats (Java, TypeScript, OWL, etc.; written by `just gen-project`, gitignored)
-- `docs/elements/`, `docs/schema/` - Generated documentation (`just gen-doc`, `just site`); also generated: `docs/cdm_analysis/` reports (`just analyze-cdm`, `just cdm-report`) and the CDM data dictionary (`scripts/cdm_analysis/generate_data_dictionary.py`). `docs/agents/` is edited by hand.
-- `examples/` - Generated examples
+- `docs/elements/`, `docs/schema/` - Generated documentation (`just gen-doc`, `just site`); also generated: the CDM data dictionary, `docs/CDM_DATA_DICTIONARY.md` and `docs/cdm_data_dictionary.html` (`scripts/cdm_analysis/generate_data_dictionary.py`). `docs/agents/` is edited by hand.
+- `examples/output/` - Generated example output (written by `just test`, gitignored)
 
 **Test data:**
 - `tests/` - Unit tests directory (pytest-based tests in `tests/test_*.py`)

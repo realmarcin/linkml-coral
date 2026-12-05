@@ -64,13 +64,13 @@ uv run python scripts/enigma_query.py --help
 **Convert LinkML schema to CDM table definitions:**
 ```bash
 # Generate CDM schema with naming conventions
-python scripts/linkml_to_cdm.py src/linkml_coral/schema/linkml_coral.yaml \
+uv run python scripts/linkml_to_cdm.py src/linkml_coral/schema/linkml_coral.yaml \
   --typedef data/typedef.json \
   --json-output cdm_schema.json \
   --report-output cdm_report.txt
 
 # Check for schema issues only
-python scripts/linkml_to_cdm.py src/linkml_coral/schema/linkml_coral.yaml --check-only
+uv run python scripts/linkml_to_cdm.py src/linkml_coral/schema/linkml_coral.yaml --check-only
 ```
 
 **CDM Naming Rules:**

@@ -32,6 +32,7 @@ nav:
 
 exclude_docs: |
   /templates-linkml/
+  /agents/
 
 site_url: https://realmarcin.github.io/linkml-coral
 repo_url: https://github.com/realmarcin/linkml-coral
