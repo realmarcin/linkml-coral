@@ -151,7 +151,7 @@ just load-store                              # Load TSV data into database first
 just query-unused-reads 50000                # "Good" reads (>=50K raw reads) not used in assemblies
 just query-stats                             # Show database statistics
 just query-lineage Assembly Assembly0000001  # Trace provenance lineage
-just query-find Reads enigma_data.db --query read_count_category=high --limit 20  # db arg first
+just query-find Reads enigma_data.db --query read_count_category=high --limit 20  # db before flags
 ```
 
 All queries automatically create provenance records in `query_provenance/`.
