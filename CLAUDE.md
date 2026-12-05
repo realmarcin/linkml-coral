@@ -66,7 +66,7 @@ just test           # Verify changes don't break anything
 **Generated files (do not edit):**
 - `src/linkml_coral/datamodel/` - Python dataclasses and Pydantic models
 - `project/` - Other generated formats (Java, TypeScript, OWL, etc.; written by `just gen-project`, gitignored)
-- `docs/elements/`, `docs/schema/` - Generated documentation (the other pages under `docs/` are hand-written guides)
+- `docs/elements/`, `docs/schema/` - Generated documentation (`just gen-doc`, `just site`); also generated: `docs/cdm_analysis/` reports (`just analyze-cdm`, `just cdm-report`) and the CDM data dictionary (`scripts/cdm_analysis/generate_data_dictionary.py`). `docs/agents/` is edited by hand.
 - `examples/` - Generated examples
 
 **Test data:**
@@ -114,7 +114,7 @@ The schema's semantic types (`types:`), its enums (`enums:`, auto-generated) and
 just validate-quick data/export/exported_tsvs/Sample.tsv         # Quick validation (linkml-validate only)
 just validate-tsv-enhanced data/export/exported_tsvs/Sample.tsv  # Enhanced validation (enum + FK + quality metrics)
 just validate-batch                                              # Batch validate all TSV files
-just validate-batch-files Sample Reads Assembly                  # Batch validate specific files
+just validate-batch-files data/export/exported_tsvs Sample Reads Assembly  # Batch validate specific files (TSV dir first)
 just validate-report-html validation_reports/<report>.json       # Generate HTML report from JSON results
 ```
 
@@ -134,7 +134,7 @@ just load-store                              # Load TSV data into database first
 just query-unused-reads 50000                # "Good" reads (>=50K raw reads) not used in assemblies
 just query-stats                             # Show database statistics
 just query-lineage Assembly Assembly0000001  # Trace provenance lineage
-just query-find Reads --query read_count_category=high --limit 20
+just query-find Reads enigma_data.db --query read_count_category=high --limit 20  # db comes before query args
 ```
 
 All queries automatically create provenance records in `query_provenance/`. Guides: [docs/QUERY_REFERENCE.md](docs/QUERY_REFERENCE.md), [docs/DEPLOYMENT_PROVENANCE.md](docs/DEPLOYMENT_PROVENANCE.md), [docs/LINKML_STORE_USAGE.md](docs/LINKML_STORE_USAGE.md).

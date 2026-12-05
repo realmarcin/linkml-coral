@@ -20,7 +20,7 @@ just validate-tsv-enhanced data/export/exported_tsvs/Sample.tsv
 just validate-batch
 
 # Batch validate specific files
-just validate-batch-files Sample Reads Assembly
+just validate-batch-files data/export/exported_tsvs Sample Reads Assembly
 
 # Generate HTML report from JSON results
 just validate-report-html validation_reports/validation_report_20241115_143022.json
@@ -126,7 +126,7 @@ open validation_reports/batch_TIMESTAMP/validation_report_TIMESTAMP.html
 **Example 3: Validate specific entity types**
 ```bash
 # Only validate Sample, Reads, and Assembly files
-just validate-batch-files Sample Reads Assembly
+just validate-batch-files data/export/exported_tsvs Sample Reads Assembly
 
 # Outputs to: validation_reports/batch_TIMESTAMP/
 ```

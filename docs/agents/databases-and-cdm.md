@@ -28,7 +28,7 @@ just query-stats
 just query-lineage Assembly Assembly0000001
 
 # Find entities by criteria
-just query-find Reads --query read_count_category=high --limit 20
+just query-find Reads enigma_data.db --query read_count_category=high --limit 20
 
 # Direct CLI usage
 uv run python scripts/enigma_query.py --help
