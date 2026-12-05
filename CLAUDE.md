@@ -114,7 +114,7 @@ stop on first failure, verbose: `uv run pytest -xvs`.
 
 Read [docs/agents/obo-microtypes.md](docs/agents/obo-microtypes.md) when changing the schema's
 semantic types, enums or slot microtype annotations (derived from the `ME:` microtypes in CORAL's
-`context_measurement_ontology.obo`), when regenerating enums from that file, or when changing
+`context_measurement_ontology.obo`), when regenerating enums from that file, or when working on
 `src/linkml_coral/utils/obo_parser.py`.
 
 ## TSV Data Validation
